@@ -1,0 +1,32 @@
+[package]
+name = "multitool"
+version = "0.1.1"
+edition = "2024"
+default-run = "multitool"
+rust-version = "1.88"
+
+[dependencies]
+eframe = { version = "0.33.3", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+getrandom = { version = "0.3", features = ["std"] }
+chacha20 = { version = "0.9", features = ["zeroize"] }
+zeroize = "1.9"
+libloading = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+pollster = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+winit = { version = "0.30", default-features = false, features = ["x11"] }
